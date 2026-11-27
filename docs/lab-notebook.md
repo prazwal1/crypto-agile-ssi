@@ -4,6 +4,19 @@ Dated record of working sessions. Each entry states what was done, what was obse
 
 ---
 
+## 2026-11-27 (Fri)
+
+### Phase 2 started on a branch
+- Supervisor review of the Phase 1 workbook not back yet, but no objections expected. To keep moving, I tagged the submitted state `phase1-submitted` (`45015fe`) and opened branch `phase2/requirements-design`. Phase 1 files are not edited on the branch; any change the supervisor asks for goes on `main` and is merged in. Rollback rules in `docs/phase2/README.md`.
+- The workbook on `main` has uncommitted changes (open in Excel). Left untouched and not committed on the branch.
+- Drafted `docs/phase2/requirements.md`: R-01 to R-15 regrouped under the four requirements the proposal carries forward, plus FR-1 to FR-4 (Näther's add, remove, enable, disable) and NR-1 to NR-4. Every row now has a scope.
+- The scope column was the main thing I had not thought through in Phase 1. The CSL sits on the holder side only (C-04), so several requirements (R-08 key hierarchy, the issuer's 12 registries, R-15 on Certify's admin API) cannot be implemented in the prototype. They become guidelines for implementers instead of tests. Recording this now so Phase 5 does not quietly claim them.
+- New from the literature: stable key identifiers (Rameshan and Messmer), NR-2. Phase 1 already had the evidence for it (F13 refIds encode key type) but no requirement.
+- Outlined `docs/phase3/README.md`: components mapped to requirements and to the Phase 1 bindings they replace. Raised D-09 (CSL in TS or native Kotlin) and D-10 (Mimoto in or out). D-03 marked overdue.
+- Pending: copy the full Rameshan and Messmer (9) and Ma et al. (4) lists from the literature matrix and map each item; pin section numbers for CC-1 to CC-7; RQ1 narrative chapter (last Phase 1 item) still open.
+
+---
+
 ## 2026-10-29 (Thu)
 
 ### Workbook review columns

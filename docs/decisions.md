@@ -6,7 +6,9 @@ Scope and design decisions, with the reasoning at the time. Open items first.
 
 | ID | Question | Why it matters | Notes |
 |---|---|---|---|
-| D-03 | Which unmodified external verifier for P3 | Needed for the interoperability evaluation | Decide by M2 rather than M5 |
+| D-03 | Which unmodified external verifier for P3 | Needed for the interoperability evaluation | Was due by M2; now overdue, decide during Phase 3 |
+| D-09 | Where the crypto service layer lives in the wallet: TypeScript layer over `cryptoUtil.ts`, or a native Kotlin module | Decides the adapter language, the ML-DSA library (D-04) and what the modified-file record for P2 counts | Raised 2026-11-27, Phase 3 start. See `docs/phase3/README.md` |
+| D-10 | Whether Mimoto is part of the prototype | The Android wallet signs its own proofs; Mimoto signs for the web wallet (F4, F5, F19). If out, its findings feed the guidelines only | Raised 2026-11-27, Phase 3 start |
 | D-04 | ML-DSA library for Android/JVM | Phase 4 provider choice | BouncyCastle PQC classes are already a transitive dependency of Inji Verify (F8). Certify image: BouncyCastle 1.78.1, 1.70 and a shaded copy, none with final ML-DSA (F16) |
 
 ## Closed

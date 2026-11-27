@@ -10,8 +10,8 @@ Supervisor: Aj. George
 | RQ | Focus | Where in this repo |
 |---|---|---|
 | RQ1 | Cryptographic dependency mapping in W3C DID/VC systems | `phase1-dependency-analysis/` |
-| RQ2 | Design principles for crypto-agile architectures | `docs/decisions.md` (later phases) |
-| RQ3 | Architecture artifact: Crypto Service Layer | later phases |
+| RQ2 | Design principles for crypto-agile architectures | `docs/phase2/` |
+| RQ3 | Architecture artifact: Crypto Service Layer | `docs/phase3/` |
 | RQ4 | Evaluation of the architecture | `evidence/` |
 
 ## Repository layout
