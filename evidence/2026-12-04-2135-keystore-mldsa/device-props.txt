@@ -1,0 +1,7 @@
+﻿ro.product.model=Pixel 7
+ro.build.fingerprint=google/panther/panther:17/CP3A.261005.002.A1/16269273:user/release-keys
+ro.build.version.release=17
+ro.build.version.sdk=37
+ro.build.version.security_patch=2026-10-05
+ro.hardware.keystore=trusty
+ro.boot.verifiedbootstate=green
