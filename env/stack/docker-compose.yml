@@ -63,6 +63,8 @@ services:
       - "8091:80"
     volumes:
       - ./nginx/certify.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/did-mode:/etc/nginx/did-mode:ro
+      - ./nginx/static:/etc/nginx/static:ro
       - ./config/mimoto-issuers-config.json:/config/server/mimoto-issuers-config.json
       - ./config/mimoto-trusted-verifiers.json:/config/server/mimoto-trusted-verifiers.json
       - ./config/credential-template.html:/config/server/credential-template.html

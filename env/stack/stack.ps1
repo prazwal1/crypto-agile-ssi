@@ -19,11 +19,13 @@
   .\stack.ps1 add-credential-config # register config\credential-configs\FarmerCredentialSdJwt.json in Certify (D-02)
   .\stack.ps1 diagnose-certify-auth # which request triggers Certify's InsufficientAuthenticationException
   .\stack.ps1 export-presentation # latest stored VP submissions (photo redacted) into evidence\
+  .\stack.ps1 did-conformant      # serve a DID document with key ids in assertionMethod (D-03/D-07 test condition)
+  .\stack.ps1 did-as-issued       # back to Certify's own DID document (default)
   .\stack.ps1 stop             # stop containers, keep data
 #>
 param(
   [Parameter(Position = 0)]
-  [ValidateSet("start", "refresh-tunnels", "check", "restart-issuer", "apply-patches", "issue-offer", "capture-baseline", "reset-keys", "diagnose-verifier", "export-presentation", "add-credential-config", "diagnose-certify-auth", "stop")]
+  [ValidateSet("start", "refresh-tunnels", "check", "restart-issuer", "apply-patches", "issue-offer", "capture-baseline", "reset-keys", "diagnose-verifier", "export-presentation", "add-credential-config", "diagnose-certify-auth", "did-conformant", "did-as-issued", "stop")]
   [string]$Command = "check"
 )
 
@@ -40,6 +42,8 @@ $map = @{
   "export-presentation" = "export-presentation.ps1"
   "add-credential-config" = "add-credential-config.ps1"
   "diagnose-certify-auth" = "diagnose-certify-auth.ps1"
+  "did-conformant"   = "did-mode.ps1"
+  "did-as-issued"    = "did-mode.ps1"
   "stop"             = "stop-stack.ps1"
 }
 
@@ -48,7 +52,8 @@ New-Item -ItemType Directory -Force -Path .\logs | Out-Null
 $log = Join-Path $PSScriptRoot ("logs\{0}-{1}.log" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Command)
 Start-Transcript -Path $log -Force | Out-Null
 try {
-  & (Join-Path $PSScriptRoot "scripts\$($map[$Command])")
+  if ($Command -like "did-*") { & (Join-Path $PSScriptRoot "scripts\did-mode.ps1") -Mode ($Command -replace '^did-','') }
+  else { & (Join-Path $PSScriptRoot "scripts\$($map[$Command])") }
 } finally {
   Stop-Transcript | Out-Null
   Write-Host "Log: $log"
