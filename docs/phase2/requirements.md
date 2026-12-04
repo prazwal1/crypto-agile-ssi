@@ -75,17 +75,30 @@ Grouped under the four requirements the proposal carries forward. Phase 1 IDs ar
 
 ## 4. Conformance constraints
 
-Each normative statement is a constraint, not a feature. Section numbers to be pinned against the exact versions cited in the thesis before this table is final.
+Each normative statement is a constraint, not a feature. Versions and sections checked 2026-12-04.
 
-| ID | Specification | Constraint | Consequence for the design | Section |
+| ID | Specification (version) | Constraint | Consequence for the design | Section |
 |---|---|---|---|---|
-| CC-1 | DID Core v1.0 / Controlled Identifiers v1.0 | Verification relationships refer to verification methods (by id or embedded) | Registry maps algorithm to a VM type; relationships built from VM ids (R-10) | TODO |
-| CC-2 | Controlled Identifiers v1.0 | Multikey identifies the key type from its multicodec header; an unknown header is an error | A PQ holder key in Multikey form needs a registered header. Until then the CSL can publish ML-DSA only where a JWK form exists, or not at all | TODO |
-| CC-3 | VC Data Integrity 1.0 | A proof names its cryptosuite; the suite fixes the algorithm | Registry maps algorithm to suite id; verification dispatch on suite, never on proof shape (R-01, F18) | TODO |
-| CC-4 | W3C Quantum-Resistant Cryptosuites, FPWD June 2026 | Defines ML-DSA based suites | Source of suite identifiers for the ML-DSA adapter; draft status recorded as a limit | TODO |
-| CC-5 | RFC 7515 / IANA JOSE registry; IETF draft for ML-DSA in JOSE | `alg` names the algorithm | ML-DSA JWS `alg` value taken from the draft at a pinned revision; status to verify | TODO |
-| CC-6 | OpenID4VCI 1.0, OpenID4VP 1.0 | Issuer metadata `proof_signing_alg_values_supported`; verifier metadata lists accepted formats and algorithms | Inputs to negotiation (R-05) | TODO |
-| CC-7 | Controlled Identifiers v1.0 | Implementations may convert key material internally provided the published form is unaffected | Licenses an internal key abstraction behind the CSL (NR-4) | TODO |
+| CC-0 | Controlled Identifiers v1.0 (W3C Rec, 15 May 2025) | Requirement 7: identifiers stay usable while cryptography is replaced; notes quantum vulnerability of current techniques | The normative motivation for the whole design (gap statement) | §1.2, Req. 7 |
+| CC-1 | Controlled Identifiers v1.0 | Verification relationships hold verification methods, embedded or referenced by URL | Registry maps algorithm to a VM type; relationships built from VM ids (R-10, D-07) | §2.2.4, §2.3.1, §2.3.2 |
+| CC-2 | Controlled Identifiers v1.0; QR Cryptosuites FPWD | Multikey identifies key type by header; an unrecognised header is an error. CID's table is classical only; the FPWD adds ML-DSA-44 only (varint 0x1210, 1312-byte key) | A Multikey ML-DSA key is publishable only as ML-DSA-44, and only to verifiers that implement the draft | CID §2.2.2; FPWD §2.1.1 |
+| CC-3 | VC Data Integrity 1.0 (W3C Rec 2025; sections taken from the PR of 20 Mar 2025) | A DataIntegrityProof names its `cryptosuite`; verifiers check method binding, relationship and purpose | Registry maps algorithm to suite id; verification dispatches on suite, never on proof shape (R-01, F18) | §2.1, §3.1, §4.7, §5.4, §5.9 to §5.11 |
+| CC-4 | Quantum-Resistant Cryptosuites v1.0 (FPWD, 16 Jun 2026) | Defines `mldsa44-rdfc-2024` and `mldsa44-jcs-2024` (ML-DSA-44, 2,420-byte signature); ML-DSA-65 and -87 have no cryptosuite; marked experimental, not for production | DI path for a PQ credential or VP proof is ML-DSA-44 only, draft status recorded as a limit | §2.2.1 (Table 2), §3.3 |
+| CC-5 | RFC 9964, ML-DSA for JOSE and COSE (Proposed Standard, May 2026) | Key type `AKP`; JWS `alg` values ML-DSA-44, -65, -87 | JOSE path (holder proof JWT, did:jwk, KB-JWT, JWS-based VP proof) can use any parameter set, on a published standard. Section numbers to confirm | TODO |
+| CC-6 | OpenID4VCI 1.0 (Final, Sep 2025); OpenID4VP 1.0 | Issuer metadata `proof_types_supported` with `proof_signing_alg_values_supported`; `jwt` proof type; verifier metadata lists formats and algorithms | Inputs to negotiation (R-05) | VCI §12.2.4, App. F.1 (to confirm); VP TODO |
+| CC-7 | Controlled Identifiers v1.0 | Implementations may convert key formats internally if the external representation is unchanged | Licenses an internal key abstraction behind the CSL (NR-4) | §2.2.1 |
+
+### Parameter-set mismatch (new, 2026-12-04)
+
+| Layer | ML-DSA parameter sets available |
+|---|---|
+| Android 17 Keystore (platform) | 65, 87 (Google, Mar 2026). Whether the Pixel 7 backs them in TEE or StrongBox is untested |
+| JOSE / COSE (RFC 9964) | 44, 65, 87 |
+| W3C Multikey and Data Integrity (FPWD) | 44 only |
+| @noble/post-quantum (software, JS) | 44, 65, 87 |
+| BouncyCastle Java 1.79+ (software, JVM) | 44, 65, 87 |
+
+A hardware-backed ML-DSA key on Android cannot produce a W3C Data Integrity proof under the current draft, but can sign JOSE artefacts. The registry therefore has to map (algorithm, parameter set, format) together, not algorithm alone. Candidate finding for the thesis; to confirm on the device before it is stated as one.
 
 ## 5. Literature mapping still to complete
 

@@ -4,6 +4,17 @@ Dated record of working sessions. Each entry states what was done, what was obse
 
 ---
 
+## 2026-12-04 (Fri)
+
+### Conformance sections pinned, and an Android 17 surprise
+- Pinned CC-0 to CC-7 against current versions: CID v1.0 Rec (15 May 2025), VC Data Integrity 1.0, Quantum-Resistant Cryptosuites FPWD (16 Jun 2026), OpenID4VCI 1.0 Final. ML-DSA in JOSE/COSE is now RFC 9964 (May 2026), which I had as a draft. OpenID4VP sections still open.
+- D-10 closed as C-15: Mimoto is in the prototype.
+- Found while checking D-04: Android 17 Keystore supports ML-DSA-65 and -87 natively (Google, Mar 2026). The Pixel 7 runs Android 17, so F3's "Android Keystore has no ML-DSA" is out of date for the platform, though still true for `secure-keystore` and the wallet's API 35 target. Raised D-11 to correct F3 on `main` after a device test. Should have checked the platform release notes when the phone updated.
+- The W3C draft cryptosuites cover ML-DSA-44 only, while the Keystore offers 65 and 87. A hardware ML-DSA key could sign JOSE artefacts (RFC 9964) but not a Data Integrity proof. Added a parameter-set table to `requirements.md`; this looks like a finding but needs the device test first.
+- Next: device spike (generate ML-DSA-65 in Keystore with and without StrongBox, read the security level); D-09 decision; literature mapping once the matrix path is known.
+
+---
+
 ## 2026-11-27 (Fri)
 
 ### Phase 2 started on a branch

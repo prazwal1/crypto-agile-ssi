@@ -24,6 +24,6 @@ RS256 is in the C-14 baseline but the proposal's MVP names two classical adapter
 | ID | Question | Options | Needed by |
 |---|---|---|---|
 | D-09 | Where the CSL lives in the wallet | (a) TypeScript layer over `cryptoUtil.ts`, adapters in TS with native providers underneath; (b) native Kotlin module exposing the operation API to React Native | Start of Phase 3 |
-| D-10 | Mimoto's role in the mobile flow | The Android wallet signs its own proofs; Mimoto signs for the web wallet. Decide whether Mimoto is in the prototype or only in the guideline | Start of Phase 3 |
+| D-10 | Mimoto in the prototype | Closed as C-15: in | - |
 | D-04 | ML-DSA library (existing) | TS: a JS ML-DSA implementation (candidate `@noble/post-quantum`, to verify FIPS 204 final and version); JVM: a BouncyCastle release with final ML-DSA (version to verify) | End of Phase 3 |
 | D-03 | External verifier for P3 (existing, was due M2) | To shortlist | Overdue; decide during Phase 3 |
