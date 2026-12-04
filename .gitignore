@@ -18,3 +18,8 @@ desktop.ini
 .DS_Store
 .vscode/
 __pycache__/
+
+# Personal working files kept beside the repo, not versioned
+docs/Literature Review Matrix.xlsx
+# Office lock files
+~$*
