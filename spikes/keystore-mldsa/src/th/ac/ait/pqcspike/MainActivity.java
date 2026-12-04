@@ -25,6 +25,10 @@ import java.security.Signature;
 import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.security.spec.ECGenParameterSpec;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -84,9 +88,17 @@ public class MainActivity extends Activity {
                     }
                 }
             }
+            line("# round 2: platform software provider (AndroidOpenSSL / Conscrypt)");
+            String[] sw = {"ML-DSA-44", "ML-DSA-65", "ML-DSA-87", "MLDSA44-ECDSA-P256-SHA256", "MLDSA65-ECDSA-P256-SHA512", "Ed25519"};
+            for (String alg : sw) runSoftwareCase(alg);
         } catch (Throwable t) {
             line("FATAL " + t);
         }
+        try {
+            KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+            ks.load(null);
+            if (ks.containsAlias("spike-wrap-aes")) ks.deleteEntry("spike-wrap-aes");
+        } catch (Throwable ignored) { }
         line("DONE");
         writeResult();
     }
@@ -218,6 +230,80 @@ public class MainActivity extends Activity {
             } catch (Throwable t) {
                 line(c + " SIGN name=" + name + " FAIL " + t.getClass().getSimpleName() + ": " + t.getMessage());
             }
+        }
+    }
+
+    /** Software ML-DSA from the platform provider, with the private key wrapped by a TEE-held AES-GCM key (R-11 mitigation). */
+    private void runSoftwareCase(String alg) {
+        String c = "sw alg=" + alg;
+        String wrapAlias = "spike-wrap-aes";
+        try {
+            KeyPairGenerator kpg = KeyPairGenerator.getInstance(alg, "AndroidOpenSSL");
+            long t0 = System.nanoTime();
+            KeyPair kp = kpg.generateKeyPair();
+            long genUs = (System.nanoTime() - t0) / 1000;
+            byte[] privEnc = kp.getPrivate().getEncoded();
+            byte[] pubEnc = kp.getPublic().getEncoded();
+            line(c + " GEN=OK genUs=" + genUs + " provider=" + kpg.getProvider().getName()
+                    + " pubEncodedBytes=" + (pubEnc == null ? -1 : pubEnc.length)
+                    + " privEncodedBytes=" + (privEnc == null ? -1 : privEnc.length)
+                    + " privFormat=" + kp.getPrivate().getFormat());
+
+            String sigName = alg.equals("Ed25519") ? "Ed25519" : alg;
+            byte[] msg = new byte[1024];
+            Arrays.fill(msg, (byte) 0x5a);
+            long[] st = new long[20];
+            long[] vt = new long[20];
+            byte[] sig = null;
+            boolean ok = true;
+            for (int i = 0; i < st.length; i++) {
+                long a = System.nanoTime();
+                Signature s = Signature.getInstance(sigName, "AndroidOpenSSL");
+                s.initSign(kp.getPrivate());
+                s.update(msg);
+                sig = s.sign();
+                st[i] = (System.nanoTime() - a) / 1000;
+                a = System.nanoTime();
+                Signature v = Signature.getInstance(sigName, "AndroidOpenSSL");
+                v.initVerify(kp.getPublic());
+                v.update(msg);
+                ok &= v.verify(sig);
+                vt[i] = (System.nanoTime() - a) / 1000;
+            }
+            Arrays.sort(st);
+            Arrays.sort(vt);
+            line(c + " SIGN=OK sigBytes=" + sig.length + " signMedianUs=" + st[st.length / 2]
+                    + " verifyMedianUs=" + vt[vt.length / 2] + " allVerified=" + ok);
+
+            if (privEnc != null) {
+                KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                ks.load(null);
+                if (!ks.containsAlias(wrapAlias)) {
+                    KeyGenerator kg = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+                    kg.init(new KeyGenParameterSpec.Builder(wrapAlias,
+                            KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                            .setKeySize(256).build());
+                    kg.generateKey();
+                }
+                SecretKey wk = (SecretKey) ks.getKey(wrapAlias, null);
+                long a = System.nanoTime();
+                Cipher enc = Cipher.getInstance("AES/GCM/NoPadding");
+                enc.init(Cipher.ENCRYPT_MODE, wk);
+                byte[] wrapped = enc.doFinal(privEnc);
+                byte[] iv = enc.getIV();
+                long wrapUs = (System.nanoTime() - a) / 1000;
+                a = System.nanoTime();
+                Cipher dec = Cipher.getInstance("AES/GCM/NoPadding");
+                dec.init(Cipher.DECRYPT_MODE, wk, new GCMParameterSpec(128, iv));
+                byte[] back = dec.doFinal(wrapped);
+                long unwrapUs = (System.nanoTime() - a) / 1000;
+                line(c + " WRAP=OK wrappedBytes=" + wrapped.length + " wrapUs=" + wrapUs + " unwrapUs=" + unwrapUs
+                        + " roundTrip=" + Arrays.equals(back, privEnc));
+            }
+        } catch (Throwable t) {
+            line(c + " FAIL " + t.getClass().getName() + ": " + t.getMessage());
         }
     }
 

@@ -4,6 +4,15 @@ Dated record of working sessions. Each entry states what was done, what was obse
 
 ---
 
+## 2026-12-04 (Fri, evening)
+
+### ML-DSA keystore spike, round 1 (21:30)
+- Ran `spikes/keystore-mldsa/run-spike.ps1` on the Pixel 7 (Android 17, SDK 37). Getting the phone back on wireless adb needed `adb mdns services` then `adb connect`. First run failed in my script, not on the phone: PowerShell split `-Xlint:-options` at the colon; arguments now passed as arrays.
+- Result (`evidence/2026-12-04-2130-keystore-mldsa/`): the AndroidKeyStore provider advertises ML-DSA-65 and -87, but all 12 ML-DSA generations fail with a keystore system error (code 4). keystore2 passes `ML_DSA` to KeyMint and KeyMint fails, with or without attestation. EC P-256 control works in TEE and StrongBox (sign median 3.2 ms vs 50.5 ms).
+- So the framework has ML-DSA and this phone's secure hardware does not. F3's conclusion stands for this device (a PQ holder key takes the software path), but the reason changes from "Android has no ML-DSA" to "the device's KeyMint lacks it". D-11: correct F3's wording on `main`, not its conclusion.
+- Two things I did not expect. The provider listing says yes while generation says no, so a capability query built on provider services would be wrong (R-04 needs a real probe). And the failure is a generic system error, not an unsupported-algorithm error (R-02: the CSL has to turn it into an explicit one).
+- The platform's own software provider (AndroidOpenSSL) lists ML-DSA-44/65/87 and composite ML-DSA. Round 2 added to measure it, and to time wrapping the software private key under a TEE AES key (R-11 mitigation).
+
 ## 2026-12-04 (Fri)
 
 ### Conformance sections pinned, and an Android 17 surprise

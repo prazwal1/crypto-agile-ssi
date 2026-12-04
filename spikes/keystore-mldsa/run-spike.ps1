@@ -97,7 +97,7 @@ while ((Get-Date) -lt $deadline) {
 }
 
 # --- evidence ---
-$ev = Join-Path $repo ("evidence\" + (Get-Date -Format "yyyy-MM-dd") + "-keystore-mldsa")
+$ev = Join-Path $repo ("evidence\" + (Get-Date -Format "yyyy-MM-dd-HHmm") + "-keystore-mldsa")
 New-Item -ItemType Directory -Force -Path $ev | Out-Null
 if ($result) { $result | Set-Content -Encoding UTF8 (Join-Path $ev "result.txt") }
 & $adb logcat -d -v time -s PQCSPIKE keystore2 KeyMint | Set-Content -Encoding UTF8 (Join-Path $ev "logcat.txt")
@@ -108,5 +108,5 @@ Copy-Item (Join-Path $here "src\th\ac\ait\pqcspike\MainActivity.java") $ev
 
 if (-not $result) { Fail "No result within $TimeoutSec s. Check the phone screen and $ev\logcat.txt" }
 Step "Results ($ev)"
-$result | Where-Object { $_ -match "GEN=|SIGN=|FAIL|mldsa=|^android=|^model=|feature" } | ForEach-Object { Write-Host $_ }
+$result | Where-Object { $_ -match "GEN=|SIGN=|WRAP=|FAIL|^android=|^model=|feature|^#" } | ForEach-Object { Write-Host $_ }
 Write-Host "`nUninstall when done: & '$adb' uninstall $pkg"
