@@ -7,8 +7,8 @@ Scope and design decisions, with the reasoning at the time. Open items first.
 | ID | Question | Why it matters | Notes |
 |---|---|---|---|
 | D-03 | Which unmodified external verifier for P3 | Needed for the interoperability evaluation | Was due by M2; now overdue, decide during Phase 3 |
-| D-04 | ML-DSA provider for the wallet and Mimoto | Phase 4 provider choice | Candidates (2026-12-04): Android 17 Keystore ML-DSA-65/87 (hardware, to test on the Pixel 7); `@noble/post-quantum` ML-DSA-44/65/87 (software, JS); BouncyCastle Java 1.79+ ML-DSA (software, JVM, for Mimoto). Deployed images have none with final ML-DSA (F8, F16) |
-| D-11 | F3 wording after Android 17 ML-DSA | F3 says Android Keystore has no ML-DSA. True of `secure-keystore` (RSA and secp256r1 only) and of API 35, which the wallet targets; no longer true of the Android 17 platform the test phone runs | Raised 2026-12-04. Correct F3 on `main` (Phase 1 errata) once the device test is done |
+| D-04 | ML-DSA provider for the wallet and Mimoto | Phase 4 provider choice | Spike 2026-12-04: Pixel 7 KeyMint cannot generate ML-DSA (TEE or StrongBox); Android 17 software provider AndroidOpenSSL can (44/65/87, composite), sign about 1 ms. Recommended: AndroidOpenSSL in the wallet with the seed wrapped by a TEE AES key; BouncyCastle 1.79+ in Mimoto. Pending PB |
+| D-11 | F3 wording after Android 17 ML-DSA | Spike 2026-12-04 21:30: framework offers ML-DSA, Pixel 7 KeyMint rejects it, so F3's conclusion holds and only its reason changes | Action: reword F3 on `main` (Phase 1 errata), cite `evidence/2026-12-04-2130-keystore-mldsa/` |
 
 ## Closed
 

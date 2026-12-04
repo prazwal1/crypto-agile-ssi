@@ -92,13 +92,14 @@ Each normative statement is a constraint, not a feature. Versions and sections c
 
 | Layer | ML-DSA parameter sets available |
 |---|---|
-| Android 17 Keystore (platform) | 65, 87 (Google, Mar 2026). Whether the Pixel 7 backs them in TEE or StrongBox is untested |
+| Android 17 Keystore (platform API) | 65, 87; but the Pixel 7's KeyMint rejects both, in TEE and StrongBox (spike 2026-12-04) |
+| Android 17 software provider (AndroidOpenSSL) | 44, 65, 87, plus composite ML-DSA with ECDSA (spike 2026-12-04) |
 | JOSE / COSE (RFC 9964) | 44, 65, 87 |
 | W3C Multikey and Data Integrity (FPWD) | 44 only |
 | @noble/post-quantum (software, JS) | 44, 65, 87 |
 | BouncyCastle Java 1.79+ (software, JVM) | 44, 65, 87 |
 
-A hardware-backed ML-DSA key on Android cannot produce a W3C Data Integrity proof under the current draft, but can sign JOSE artefacts. The registry therefore has to map (algorithm, parameter set, format) together, not algorithm alone. Candidate finding for the thesis; to confirm on the device before it is stated as one.
+Where hardware ML-DSA exists (65 and 87 only), it cannot produce a W3C Data Integrity proof under the current draft, though it can sign JOSE artefacts. On the test phone the question does not arise: no hardware ML-DSA, software covers all sets. The registry still has to map (algorithm, parameter set, format, provider) together, and capability has to be probed, since the Keystore provider advertises ML-DSA the hardware cannot generate.
 
 ## 5. Literature mapping
 

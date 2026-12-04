@@ -13,6 +13,13 @@ Dated record of working sessions. Each entry states what was done, what was obse
 - Two things I did not expect. The provider listing says yes while generation says no, so a capability query built on provider services would be wrong (R-04 needs a real probe). And the failure is a generic system error, not an unsupported-algorithm error (R-02: the CSL has to turn it into an explicit one).
 - The platform's own software provider (AndroidOpenSSL) lists ML-DSA-44/65/87 and composite ML-DSA. Round 2 added to measure it, and to time wrapping the software private key under a TEE AES key (R-11 mitigation).
 
+### ML-DSA keystore spike, round 2 (21:35)
+- The 21:34 run read round 1's leftover `result.txt` from the phone three seconds after start (identical timings gave it away). Script and app now delete the old file first; the bad folder was removed.
+- Round 2 (`evidence/2026-12-04-2135-keystore-mldsa/`): Android 17's software provider (AndroidOpenSSL) does ML-DSA-44/65/87 and composite ML-DSA+P-256. Signing about 1 ms, verifying about 0.4 ms, sizes as FIPS 204. Ed25519 is 65 us to sign, so ML-DSA is about 15x slower but still small next to anything a person waits for.
+- The ML-DSA private key is a 54-byte seed, so wrapping it under a TEE AES key costs the same as for Ed25519 (2 to 5 ms). Software ML-DSA plus unwrap lands near a TEE P-256 signature and far below StrongBox (50 ms). That makes the R-11 mitigation cheap: keep the seed wrapped by a Keystore key, and put the user-authentication requirement on the wrapping key.
+- Recommendations, pending PB: D-04 platform provider (AndroidOpenSSL) for the wallet's ML-DSA adapter, wrapped seed, `@noble` only if pre-Android-17 support is ever needed; BouncyCastle 1.79+ for Mimoto. D-12 Data Integrity with ML-DSA-44, since nothing on this phone needs 65 or 87. Composite ML-DSA being in the platform makes the hybrid stretch goal much cheaper than planned.
+- Caveat for P4: one run, no warm-up split, 20 iterations. Phase 5 needs the proper repeated design.
+
 ## 2026-12-04 (Fri)
 
 ### Conformance sections pinned, and an Android 17 surprise
