@@ -1,0 +1,30 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204215028
+Username: PRAZWAL\acer
+RunAs User: PRAZWAL\acer
+Configuration Name: 
+Machine: PRAZWAL (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File F:\thesis\crypto-agile-ssi\env\stack\stack.ps1 start
+Process ID: 21136
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+docker : failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct 
+and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+At F:\thesis\crypto-agile-ssi\env\stack\scripts\start-stack.ps1:7 char:1
++ docker info *> $null
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (failed to conne...file specified.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+  FAIL  Docker is not running. Start Docker Desktop first.
+**********************
+Windows PowerShell transcript end
+End time: 20261204215035
+**********************
