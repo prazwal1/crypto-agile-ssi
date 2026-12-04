@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
     }
 
     private void runAll() {
+        new File(getFilesDir(), "result.txt").delete();
         try {
             line("# PQC keystore spike");
             line("model=" + Build.MANUFACTURER + " " + Build.MODEL + " device=" + Build.DEVICE);

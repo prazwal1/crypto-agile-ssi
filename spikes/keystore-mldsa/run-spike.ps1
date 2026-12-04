@@ -85,6 +85,7 @@ Step "install and run"
 if ($LASTEXITCODE -ne 0) { Fail "adb install failed" }
 & $adb logcat -c
 & $adb shell am force-stop $pkg
+& $adb shell run-as $pkg rm -f files/result.txt 2>$null   # never read a previous run's result
 & $adb shell am start -n "$pkg/.MainActivity" | Out-Null
 
 $deadline = (Get-Date).AddSeconds($TimeoutSec)
