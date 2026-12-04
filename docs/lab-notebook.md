@@ -11,6 +11,7 @@ Dated record of working sessions. Each entry states what was done, what was obse
 - Offline test (`evidence/2026-12-04-d03-offline/`): all four ldp_vc credentials have valid signatures and are all rejected by the independent verifier, purely because of D-07. With `assertionMethod` corrected in a copy of the DID document, all four verify. C-13 said "may reject"; it does.
 - First run tripped on a UTF-8 byte-order mark from PowerShell's `Set-Content`; the script now strips it. The error output echoed the start of the unredacted file, photo included, into my terminal. Worth remembering for any script that reads the private export.
 - Consequence for P3: with Certify's DID document as deployed, no strict external verifier can accept any credential, whatever the wallet does. The CSL cannot fix an issuer-side problem, so P3 needs the D-07 effect separated from the CSL effect. nginx proxies `/.well-known/did.json` from Certify, so a corrected document could be served at deployment level without touching Certify code. Decision for PB.
+- PB agreed: the correction is an issuer guideline and an experimental control for P3, not a contribution. Built `stack.cmd did-conformant` / `did-as-issued` (nginx include switch, corrected copy rebuilt from Certify's live document, both versions saved to evidence). Not yet run; certify-nginx must be recreated once for the new mounts. P3 becomes a 2x2: DID as-issued vs conformant, wallet without vs with CSL.
 
 ## 2026-12-04 (Fri, evening)
 
