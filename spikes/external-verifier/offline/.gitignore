@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+# self-test fixtures
+did-good.json
+did-inji.json
+vc.json
+vc-tampered.json
+vp-export.json

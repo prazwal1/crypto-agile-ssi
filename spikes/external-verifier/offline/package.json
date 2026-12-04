@@ -1,0 +1,15 @@
+{
+  "name": "d03-offline-verifier",
+  "private": true,
+  "type": "module",
+  "description": "D-03 complement: independent verification of exported Inji ldp_vc credentials (Digital Bazaar vc)",
+  "scripts": {
+    "selftest": "node selftest.mjs && node verify.mjs vc.json --did-doc did-inji.json"
+  },
+  "dependencies": {
+    "@digitalbazaar/vc": "7.3.0",
+    "@digitalbazaar/ed25519-signature-2020": "5.4.0",
+    "@digitalbazaar/ed25519-verification-key-2020": "4.2.0",
+    "@digitalbazaar/security-document-loader": "3.2.0"
+  }
+}
