@@ -13,6 +13,9 @@ Dated record of working sessions. Each entry states what was done, what was obse
 - The W3C draft cryptosuites cover ML-DSA-44 only, while the Keystore offers 65 and 87. A hardware ML-DSA key could sign JOSE artefacts (RFC 9964) but not a Data Integrity proof. Added a parameter-set table to `requirements.md`; this looks like a finding but needs the device test first.
 - Next: device spike (generate ML-DSA-65 in Keystore with and without StrongBox, read the security level); D-09 decision; literature mapping once the matrix path is known.
 
+- Later: literature mapping done from `docs/Literature Review Matrix.xlsx`. Rameshan and Messmer's R1 to R9 taken from the paper (the matrix named four). Seven map onto existing rows; R7 (roles) becomes a guideline because a holder's phone has no security architect; R3 stable key ids only holds internally, since did:jwk makes the key the identifier. Ma et al.'s four qualities added as NR-7 and NR-8 plus existing rows. Other matrix sources gave NR-9 downgrade resistance, NR-10 adapter property declaration, NR-11 atomic hybrid verification, NR-12 no key reuse.
+- D-09 closed as C-16 (hybrid). New D-12: the format for the ML-DSA demo depends on the parameter-set mismatch.
+
 ---
 
 ## 2026-11-27 (Fri)

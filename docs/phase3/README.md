@@ -23,7 +23,8 @@ RS256 is in the C-14 baseline but the proposal's MVP names two classical adapter
 
 | ID | Question | Options | Needed by |
 |---|---|---|---|
-| D-09 | Where the CSL lives in the wallet | (a) TypeScript layer over `cryptoUtil.ts`, adapters in TS with native providers underneath; (b) native Kotlin module exposing the operation API to React Native | Start of Phase 3 |
+| D-09 | Where the CSL lives | Closed as C-16: hybrid (TS interface, registry, policy; native and software adapters; Java counterpart in Mimoto) | - |
+| D-12 | Credential format for the ML-DSA demonstration: Data Integrity (ML-DSA-44 only, draft) or JOSE (44/65/87, RFC 9964) | Linked to the device test (D-11) and the provider (D-04) | Start of Phase 3 |
 | D-10 | Mimoto in the prototype | Closed as C-15: in | - |
 | D-04 | ML-DSA library (existing) | TS: a JS ML-DSA implementation (candidate `@noble/post-quantum`, to verify FIPS 204 final and version); JVM: a BouncyCastle release with final ML-DSA (version to verify) | End of Phase 3 |
 | D-03 | External verifier for P3 (existing, was due M2) | To shortlist | Overdue; decide during Phase 3 |

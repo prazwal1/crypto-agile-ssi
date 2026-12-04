@@ -100,21 +100,62 @@ Each normative statement is a constraint, not a feature. Versions and sections c
 
 A hardware-backed ML-DSA key on Android cannot produce a W3C Data Integrity proof under the current draft, but can sign JOSE artefacts. The registry therefore has to map (algorithm, parameter set, format) together, not algorithm alone. Candidate finding for the thesis; to confirm on the device before it is stated as one.
 
-## 5. Literature mapping still to complete
+## 5. Literature mapping
 
-The three non-functional sources need their full lists copied from the literature review matrix so that every item is either mapped to a row above or marked not applicable with a reason.
+Source: `docs/Literature Review Matrix.xlsx` (citation keys in brackets). Rameshan and Messmer's R1 to R9 taken from the paper itself (arXiv 2606.13425v1, Section 5), since the matrix names only four of them.
 
-| Source | Items | Mapped so far |
+### 5.1 Rameshan and Messmer (2026), R1 to R9 [rameshan2026assessment]
+
+| Their requirement | Maps to | Fit for a DID/VC holder | Scope |
+|---|---|---|---|
+| R1 Algorithm-independent operations | NR-1 (algorithm taken from key metadata via R-13) | Direct | Implemented, MVP |
+| R2 Intent-based key creation | NR-5 (new) | Partial: the counterparty's metadata, not the holder, often fixes the algorithm (F9), so intent resolves through negotiation (R-05) | Implemented, MVP |
+| R3 Stable key identifiers | NR-2 | Breaks for did:jwk and did:key, where the identifier is the key: the stable id must be internal, and the published identifier changes with the algorithm | Implemented (internal ref), MVP |
+| R4 Provider-algorithm separation | R-04 | Direct; F3 shows why (hardware vs software path) | Implemented, MVP |
+| R5 Temporal decoupling | NR-6 (new) | A mobile app fixes much at build time; policy must be read at runtime | Implemented, MVP |
+| R6 Pluggable policy engine | Policy mechanism (FR-3, FR-4) | Simple policy file only; pluggability argued, not built | Partly, MVP |
+| R7 Separation of concerns (roles) | Guideline | No security architect role on a holder's phone; authority is split across issuer metadata, verifier metadata, wallet provider and user (Cho et al. contrast) | Guideline |
+| R8 Three-stage key evolution | NR-3, R-12 | Transformation of a published key is impossible: a new algorithm means a new verification method or a new did:jwk | Stretch |
+| R9 Discoverable extensibility | R-03, FR-1, capability query in R-04 | Direct | Implemented, MVP |
+
+### 5.2 Ma et al. (2021), four design qualities [ma2021caraf]
+
+| Quality | Maps to | Check (RQ4) |
 |---|---|---|
-| Näther et al. (2025) | 4 operations | 4 (FR-1 to FR-4) |
-| Rameshan and Messmer (2026) | 9 requirements | 3 (algorithm-independent operations, stable key identifiers, provider separation) |
-| Ma et al. (2021) | 4 design qualities | 0 confirmed |
+| Implementation independence | NR-1, R-04 | Rameshan C1, C3 scores |
+| Simplicity | NR-7 (new) | Count of operations in the application-facing API; call sites changed in P1 |
+| Flexibility | FR-1 to FR-4 | P2 modified-file record |
+| Performance | NR-8 (new) | P4 latency and memory with and without the CSL |
+
+### 5.3 Näther et al. (2025) [naether2025cryptoagility]
+
+All four operations mapped: FR-1 to FR-4.
+
+### 5.4 Further requirements from other matrix sources
+
+| ID | Requirement | Source | Phase 1 link | Scope | Delivery | Check (RQ4) |
+|---|---|---|---|---|---|---|
+| NR-5 | Keys are created by purpose (holder binding for a credential, VP signing), not by algorithm name; the CSL resolves purpose to algorithm by policy and negotiation | rameshan2026 R2 | F2, F23 | Implemented | MVP | Rameshan C2 level reached |
+| NR-6 | Algorithm policy is read at runtime; changing it needs no rebuild of the wallet or Mimoto | rameshan2026 R5; cho2024sdc | F19, F21 | Implemented | MVP | Policy change takes effect after restart, no build |
+| NR-7 | The application-facing API stays small and algorithm-free | ma2021caraf (simplicity) | F2 | Implemented | MVP | Operation count; call sites changed |
+| NR-8 | Overhead of the layer is measurable and acceptable | ma2021caraf (performance); yildiz2025interid; P4 | F22 | Implemented | MVP | P4 |
+| NR-9 | Downgrade resistance: negotiation never selects a disabled algorithm or one below the policy floor, and a mismatch fails rather than falling back | ma2021caraf (TLS downgrade); ott2019challenges; wiesmaier2021migragility | F13, F19 | Implemented | MVP | Negative tests: counterparty offers only a disabled algorithm, result is an error |
+| NR-10 | Each adapter declares its properties: key and signature sizes, stateful or not, security category, BUFF properties, supported formats and parameter sets | w3c2026qrcryptosuites (Table 13); wood2024pqvc | F22, parameter-set mismatch (Section 4) | Implemented | MVP | Registry entries carry the fields; size checks (R-14) read them |
+| NR-11 | Hybrid verification is atomic: accept only if every component verifies | mulder2026eudigap | none | Implemented | Stretch (hybrid adapter) | Negative test with one valid and one invalid component |
+| NR-12 | No key reuse across algorithms or purposes | genise2021cryptoreview | F19, F23 | Implemented | MVP | One key per (purpose, algorithm) in the key store |
+| NR-3 (extended) | Backwards compatibility and a transition mechanism | hohm2022camm R36, R37 | | Implemented | Stretch | CAMM level 3 items |
+
+Evaluation instruments from the matrix: Rameshan C1 to C5, E1 to E2 (agility scores, as in the proposal) and CAMM levels (hohm2022camm) as a second, system-level scale. Adding CAMM is a change from the proposal's Table 3.2 and needs the supervisor's agreement.
+
+### 5.5 Tension to resolve in Phase 3
+
+The matrix argues for scoping the prototype to Data Integrity, because its proof array suits hybrids better than single-signature JWS containers (mulder2026eudigap). Section 4 shows Data Integrity offers only ML-DSA-44, while the phone's hardware offers 65 and 87, which only JOSE can carry (RFC 9964). The format choice and the provider choice are therefore linked; decide them together.
 
 ## 6. Effect of the scope rule
 
 | Scope | Rows |
 |---|---|
-| Implemented (fully or holder part) | FR-1 to FR-4, R-01 to R-06, R-09 to R-13, R-15, NR-1 to NR-4 |
+| Implemented (fully or holder part) | FR-1 to FR-4, R-01 to R-06, R-09 to R-13, R-15, NR-1 to NR-12 |
 | Constraint | R-07, R-14, parts of R-06 |
 | Guideline only | R-08, issuer and verifier parts of R-01, R-03, R-09, R-10, R-15 |
 
