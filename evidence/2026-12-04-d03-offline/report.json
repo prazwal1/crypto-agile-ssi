@@ -1,0 +1,104 @@
+{
+  "tool": "digitalbazaar vc 7.3.0",
+  "input": "F:\\thesis\\private\\2026-12-04-vp_submission-unredacted.json",
+  "when": "2026-12-04T14:55:48.576Z",
+  "results": [
+    {
+      "request_id": "req_bb4e8a42-4399-4c99-919c-b79c11318cd4",
+      "kind": "vp",
+      "vpProofType": [
+        "JsonWebSignature2020"
+      ],
+      "vpHolder": "did:jwk:eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6IjctVk1SQlUzR3JqeDgtZWE3YnNBejZFSzd0aGo3VV9vWG0yeUExam9TSEUiLCJ1c2UiOiJzaWcifQ#0",
+      "vpProof": "not checked: JsonWebSignature2020 (W3C discontinued draft) is not implemented by this library",
+      "credentials": [
+        {
+          "issuer": "did:web:ssi-issuer.arlabsnepal.com",
+          "proofType": "Ed25519Signature2020",
+          "verificationMethod": "did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc",
+          "strict": "FAILED: Verification method \"did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc\" not authorized by controller for proof purpose \"assertionMethod\".",
+          "didAssertionMethod": [
+            "did:web:ssi-issuer.arlabsnepal.com"
+          ],
+          "fixed": "VERIFIED",
+          "reading": "signature valid; rejected only because assertionMethod does not reference the verification method (D-07)"
+        }
+      ]
+    },
+    {
+      "request_id": "req_db8e08ee-0a4a-45ad-b017-a71d637031a5",
+      "kind": "vp",
+      "vpProofType": [
+        "JsonWebSignature2020"
+      ],
+      "vpHolder": "did:jwk:eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6IjctVk1SQlUzR3JqeDgtZWE3YnNBejZFSzd0aGo3VV9vWG0yeUExam9TSEUiLCJ1c2UiOiJzaWcifQ#0",
+      "vpProof": "not checked: JsonWebSignature2020 (W3C discontinued draft) is not implemented by this library",
+      "credentials": [
+        {
+          "issuer": "did:web:ssi-issuer.arlabsnepal.com",
+          "proofType": "Ed25519Signature2020",
+          "verificationMethod": "did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc",
+          "strict": "FAILED: Verification method \"did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc\" not authorized by controller for proof purpose \"assertionMethod\".",
+          "didAssertionMethod": [
+            "did:web:ssi-issuer.arlabsnepal.com"
+          ],
+          "fixed": "VERIFIED",
+          "reading": "signature valid; rejected only because assertionMethod does not reference the verification method (D-07)"
+        }
+      ]
+    },
+    {
+      "request_id": "req_2efce58b-306f-48c0-a4ef-4c26e545552b",
+      "kind": "vp",
+      "vpProofType": [
+        "JsonWebSignature2020"
+      ],
+      "vpHolder": "did:jwk:eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6Im9BUmVGOVZHcXFRWC0wbWlqQkt6ekdRVnpaNC1xTzU5RnRCenU0UnRyMm8iLCJ1c2UiOiJzaWcifQ#0",
+      "vpProof": "not checked: JsonWebSignature2020 (W3C discontinued draft) is not implemented by this library",
+      "credentials": [
+        {
+          "issuer": "did:web:ssi-issuer.arlabsnepal.com",
+          "proofType": "Ed25519Signature2020",
+          "verificationMethod": "did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc",
+          "strict": "FAILED: Verification method \"did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc\" not authorized by controller for proof purpose \"assertionMethod\".",
+          "didAssertionMethod": [
+            "did:web:ssi-issuer.arlabsnepal.com"
+          ],
+          "fixed": "VERIFIED",
+          "reading": "signature valid; rejected only because assertionMethod does not reference the verification method (D-07)"
+        }
+      ]
+    },
+    {
+      "request_id": "req_1d60e1d6-9010-4bbd-94ea-9f2f1359ed36",
+      "kind": "vp",
+      "vpProofType": [
+        "JsonWebSignature2020"
+      ],
+      "vpHolder": "did:jwk:eyJrdHkiOiJPS1AiLCJjcnYiOiJFZDI1NTE5IiwieCI6Im9BUmVGOVZHcXFRWC0wbWlqQkt6ekdRVnpaNC1xTzU5RnRCenU0UnRyMm8iLCJ1c2UiOiJzaWcifQ#0",
+      "vpProof": "not checked: JsonWebSignature2020 (W3C discontinued draft) is not implemented by this library",
+      "credentials": [
+        {
+          "issuer": "did:web:ssi-issuer.arlabsnepal.com",
+          "proofType": "Ed25519Signature2020",
+          "verificationMethod": "did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc",
+          "strict": "FAILED: Verification method \"did:web:ssi-issuer.arlabsnepal.com#cvu2BxpFAd7kCDFHfOGYgYMLl_2-BlTR9V09m9re8Tc\" not authorized by controller for proof purpose \"assertionMethod\".",
+          "didAssertionMethod": [
+            "did:web:ssi-issuer.arlabsnepal.com"
+          ],
+          "fixed": "VERIFIED",
+          "reading": "signature valid; rejected only because assertionMethod does not reference the verification method (D-07)"
+        }
+      ]
+    },
+    {
+      "request_id": "req_67368f5d-13b8-4209-af8f-913d2a82e281",
+      "kind": "non-ldp",
+      "note": "SD-JWT presentation, out of scope for this script"
+    }
+  ],
+  "fetchedDocuments": [
+    "https://piyush7034.github.io/my-files/farmer.json",
+    "https://ssi-issuer.arlabsnepal.com/.well-known/did.json"
+  ]
+}
