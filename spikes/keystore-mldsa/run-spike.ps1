@@ -44,12 +44,14 @@ New-Item -ItemType Directory -Force -Path "$build\classes", "$build\dex" | Out-N
 
 Step "javac"
 $srcs = Get-ChildItem (Join-Path $here "src") -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-& javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 -bootclasspath $androidJar -d "$build\classes" @srcs
+$javacArgs = @("-nowarn", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-bootclasspath", $androidJar, "-d", "$build\classes") + $srcs
+& javac $javacArgs
 if ($LASTEXITCODE -ne 0) { Fail "javac failed" }
 
 Step "d8"
 $classes = Get-ChildItem "$build\classes" -Recurse -Filter *.class | ForEach-Object { $_.FullName }
-& (Join-Path $bt.FullName "d8.bat") --release --min-api 28 --lib $androidJar --output "$build\dex" @classes
+$d8Args = @("--release", "--min-api", "28", "--lib", $androidJar, "--output", "$build\dex") + $classes
+& (Join-Path $bt.FullName "d8.bat") $d8Args
 if ($LASTEXITCODE -ne 0) { Fail "d8 failed" }
 
 Step "aapt2 link"
