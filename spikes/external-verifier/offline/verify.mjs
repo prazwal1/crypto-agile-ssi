@@ -18,7 +18,9 @@ const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const input = args[0];
 if (!input) { console.error('usage: node verify.mjs <export.json> [--did-doc did.json] [--out report.json]'); process.exit(2); }
-const localDid = opt('--did-doc') ? JSON.parse(fs.readFileSync(opt('--did-doc'), 'utf8')) : null;
+// PowerShell's Set-Content -Encoding utf8 writes a byte-order mark; JSON.parse rejects it.
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
+const localDid = opt('--did-doc') ? readJson(opt('--did-doc')) : null;
 const outFile = opt('--out');
 
 const fetched = {};          // url -> document, for the report
@@ -112,7 +114,7 @@ async function checkCredential(cred) {
   return res;
 }
 
-const items = collect(JSON.parse(fs.readFileSync(input, 'utf8')));
+const items = collect(readJson(input));
 const report = {tool: 'digitalbazaar vc ' + JSON.parse(fs.readFileSync(new URL('./node_modules/@digitalbazaar/vc/package.json', import.meta.url))).version,
                 input, when: new Date().toISOString(), results: []};
 for (const it of items) {
